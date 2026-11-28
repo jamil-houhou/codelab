@@ -1,0 +1,556 @@
+{
+ "levels": [
+  {
+   "id": "BT1",
+   "title": "Programming I",
+   "chapters": [
+    {
+     "title": "Introduction to Python",
+     "label": "Chapter 1",
+     "examples": [
+      {
+       "title": "1.1 What is a program?",
+       "file": "BT1/what_is_a_program.py",
+       "name": "what_is_a_program"
+      },
+      {
+       "title": "1.4 Hello World",
+       "file": "BT1/hello_world.py",
+       "name": "hello_world"
+      },
+      {
+       "title": "1.6 Running a script",
+       "file": "BT1/running_a_script.py",
+       "name": "running_a_script"
+      }
+     ]
+    },
+    {
+     "title": "Data types, variables, I/O and operators",
+     "label": "Chapter 2",
+     "examples": [
+      {
+       "title": "2.1 Data types",
+       "file": "BT1/data_types.py",
+       "name": "data_types"
+      },
+      {
+       "title": "2.2 Variables",
+       "file": "BT1/variables.py",
+       "name": "variables"
+      },
+      {
+       "title": "2.3 Input and output",
+       "file": "BT1/input_output.py",
+       "name": "input_output"
+      },
+      {
+       "title": "2.3 Reading numbers",
+       "file": "BT1/reading_numbers.py",
+       "name": "reading_numbers"
+      },
+      {
+       "title": "2.4 Arithmetic operators",
+       "file": "BT1/arithmetic_operators.py",
+       "name": "arithmetic_operators"
+      },
+      {
+       "title": "2.5 Order of operations",
+       "file": "BT1/order_of_operations.py",
+       "name": "order_of_operations"
+      },
+      {
+       "title": "2.6 Built-in functions",
+       "file": "BT1/builtin_functions.py",
+       "name": "builtin_functions"
+      },
+      {
+       "title": "Practice: rectangle area",
+       "file": "BT1/rectangle_area.py",
+       "name": "rectangle_area"
+      }
+     ]
+    },
+    {
+     "title": "Conditions, loops, lists and logic",
+     "label": "Chapter 3",
+     "examples": [
+      {
+       "title": "3.1 Boolean values",
+       "file": "BT1/boolean_values.py",
+       "name": "boolean_values"
+      },
+      {
+       "title": "3.2 if / else",
+       "file": "BT1/pass_or_fail.py",
+       "name": "pass_or_fail"
+      },
+      {
+       "title": "3.2 if / elif / else",
+       "file": "BT1/grade.py",
+       "name": "grade"
+      },
+      {
+       "title": "3.2 Even or odd",
+       "file": "BT1/even_or_odd.py",
+       "name": "even_or_odd"
+      },
+      {
+       "title": "3.3 The for loop",
+       "file": "BT1/multiplication_table.py",
+       "name": "multiplication_table"
+      },
+      {
+       "title": "3.3 The while loop",
+       "file": "BT1/countdown.py",
+       "name": "countdown"
+      },
+      {
+       "title": "3.3 Sum until zero",
+       "file": "BT1/sum_until_zero.py",
+       "name": "sum_until_zero"
+      },
+      {
+       "title": "3.4 Lists",
+       "file": "BT1/lists.py",
+       "name": "lists"
+      },
+      {
+       "title": "3.5 List comprehensions",
+       "file": "BT1/list_comprehensions.py",
+       "name": "list_comprehensions"
+      },
+      {
+       "title": "3.6 Logical and bitwise operators",
+       "file": "BT1/logical_bitwise.py",
+       "name": "logical_bitwise"
+      }
+     ]
+    },
+    {
+     "title": "Functions, tuples and dictionaries",
+     "label": "Chapter 4",
+     "examples": [
+      {
+       "title": "4.1 Defining functions",
+       "file": "BT1/defining_functions.py",
+       "name": "defining_functions"
+      },
+      {
+       "title": "4.2 Arguments and return values",
+       "file": "BT1/arguments_return.py",
+       "name": "arguments_return"
+      },
+      {
+       "title": "4.3 Tuples",
+       "file": "BT1/tuples.py",
+       "name": "tuples"
+      },
+      {
+       "title": "4.3 Dictionaries",
+       "file": "BT1/dictionaries.py",
+       "name": "dictionaries"
+      },
+      {
+       "title": "4.3 Phone book",
+       "file": "BT1/phone_book.py",
+       "name": "phone_book"
+      },
+      {
+       "title": "4.4 Data processing",
+       "file": "BT1/data_processing.py",
+       "name": "data_processing"
+      },
+      {
+       "title": "4.5 Lambda, map, filter, reduce",
+       "file": "BT1/lambda_map_filter.py",
+       "name": "lambda_map_filter"
+      }
+     ]
+    },
+    {
+     "title": "Modules, packages and PIP",
+     "label": "Chapter 5",
+     "examples": [
+      {
+       "title": "5.1 Using modules",
+       "file": "BT1/using_modules.py",
+       "name": "using_modules"
+      },
+      {
+       "title": "5.2 Creating your own module",
+       "file": "BT1/custom_module.py",
+       "name": "custom_module"
+      },
+      {
+       "title": "5.3 Packages",
+       "file": "BT1/packages.py",
+       "name": "packages"
+      },
+      {
+       "title": "5.4 PIP and 5.5 virtual environments",
+       "file": "BT1/pip_and_venv.py",
+       "name": "pip_and_venv"
+      }
+     ],
+     "note": "PIP and virtual environments need a computer with internet. The examples show the commands to use on your PC."
+    },
+    {
+     "title": "Strings, methods and exceptions",
+     "label": "Chapter 6",
+     "examples": [
+      {
+       "title": "6.1 String methods",
+       "file": "BT1/string_methods.py",
+       "name": "string_methods"
+      },
+      {
+       "title": "6.2 List methods",
+       "file": "BT1/list_methods.py",
+       "name": "list_methods"
+      },
+      {
+       "title": "6.3 Handling exceptions",
+       "file": "BT1/handling_exceptions.py",
+       "name": "handling_exceptions"
+      },
+      {
+       "title": "6.4 try / except / finally",
+       "file": "BT1/try_finally.py",
+       "name": "try_finally"
+      },
+      {
+       "title": "6.5 Raising exceptions",
+       "file": "BT1/raising_exceptions.py",
+       "name": "raising_exceptions"
+      }
+     ]
+    },
+    {
+     "title": "Project work",
+     "label": "Chapter 7",
+     "examples": [
+      {
+       "title": "Project: grades manager",
+       "file": "BT1/grades_manager.py",
+       "name": "grades_manager"
+      },
+      {
+       "title": "Project: guess the number",
+       "file": "BT1/guess_the_number.py",
+       "name": "guess_the_number"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BT2",
+   "title": "Programming II",
+   "chapters": [
+    {
+     "title": "Recap of Programming I",
+     "label": "Chapter 1",
+     "examples": [
+      {
+       "title": "1.1 Review: types, loops, functions",
+       "file": "BT2/review_basics.py",
+       "name": "review_basics"
+      }
+     ]
+    },
+    {
+     "title": "Object-oriented programming and design patterns",
+     "label": "Chapter 2",
+     "examples": [
+      {
+       "title": "2.1 Classes and objects",
+       "file": "BT2/classes_objects.py",
+       "name": "classes_objects"
+      },
+      {
+       "title": "2.2 Encapsulation",
+       "file": "BT2/encapsulation.py",
+       "name": "encapsulation"
+      },
+      {
+       "title": "2.2 Inheritance and polymorphism",
+       "file": "BT2/inheritance_polymorphism.py",
+       "name": "inheritance_polymorphism"
+      },
+      {
+       "title": "2.3 Design pattern: Singleton",
+       "file": "BT2/singleton.py",
+       "name": "singleton"
+      },
+      {
+       "title": "2.3 Design pattern: Factory",
+       "file": "BT2/factory.py",
+       "name": "factory"
+      },
+      {
+       "title": "2.3 Design pattern: Observer",
+       "file": "BT2/observer.py",
+       "name": "observer"
+      },
+      {
+       "title": "2.4 Abstract classes",
+       "file": "BT2/abstract_classes.py",
+       "name": "abstract_classes"
+      },
+      {
+       "title": "2.5 Testing a custom class",
+       "file": "BT2/testing_a_class.py",
+       "name": "testing_a_class"
+      }
+     ]
+    },
+    {
+     "title": "Data structures and algorithms",
+     "label": "Chapter 3",
+     "examples": [
+      {
+       "title": "3.1 Stacks and queues",
+       "file": "BT2/stacks_queues.py",
+       "name": "stacks_queues"
+      },
+      {
+       "title": "3.1 Binary search tree",
+       "file": "BT2/binary_tree.py",
+       "name": "binary_tree"
+      },
+      {
+       "title": "3.1 Graphs: shortest path",
+       "file": "BT2/graph_bfs.py",
+       "name": "graph_bfs"
+      },
+      {
+       "title": "3.2 Big O: linear vs binary search",
+       "file": "BT2/big_o.py",
+       "name": "big_o"
+      },
+      {
+       "title": "3.3 Quick sort and merge sort",
+       "file": "BT2/quick_merge_sort.py",
+       "name": "quick_merge_sort"
+      },
+      {
+       "title": "3.3 Binary search",
+       "file": "BT2/binary_search.py",
+       "name": "binary_search"
+      },
+      {
+       "title": "3.4 Recursion",
+       "file": "BT2/recursion.py",
+       "name": "recursion"
+      },
+      {
+       "title": "3.5 Bubble sort step by step",
+       "file": "BT2/bubble_sort.py",
+       "name": "bubble_sort"
+      }
+     ]
+    },
+    {
+     "title": "Testing",
+     "label": "Chapter 4",
+     "examples": [
+      {
+       "title": "4.1 Unit testing",
+       "file": "BT2/unit_testing.py",
+       "name": "unit_testing"
+      },
+      {
+       "title": "4.1 Test-Driven Development",
+       "file": "BT2/tdd.py",
+       "name": "tdd"
+      },
+      {
+       "title": "4.2 Integration testing",
+       "file": "BT2/integration_testing.py",
+       "name": "integration_testing"
+      }
+     ]
+    },
+    {
+     "title": "Web development with Python",
+     "label": "Chapter 5",
+     "examples": [
+      {
+       "title": "5.1 Flask: hello web (run on PC)",
+       "file": "BT2/flask_hello.py",
+       "name": "flask_hello"
+      },
+      {
+       "title": "5.3 MVC architecture",
+       "file": "BT2/mvc.py",
+       "name": "mvc"
+      },
+      {
+       "title": "5.4 Database with SQLite",
+       "file": "BT2/sqlite_database.py",
+       "name": "sqlite_database"
+      },
+      {
+       "title": "5.5 Web services and JSON",
+       "file": "BT2/json_api.py",
+       "name": "json_api"
+      }
+     ],
+     "note": "Flask and Django run on a computer. Here you practice the same ideas offline: MVC, databases (sqlite3) and JSON APIs."
+    },
+    {
+     "title": "Final project",
+     "label": "Chapter 6",
+     "examples": [
+      {
+       "title": "Project: library manager",
+       "file": "BT2/library_manager.py",
+       "name": "library_manager"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BT3",
+   "title": "Programming III",
+   "chapters": [
+    {
+     "title": "Recap of Programming II",
+     "label": "Chapter 1",
+     "examples": [
+      {
+       "title": "1.1 Review: OOP, data structures, algorithms",
+       "file": "BT3/review_oop.py",
+       "name": "review_oop"
+      }
+     ]
+    },
+    {
+     "title": "Advanced web development with Python",
+     "label": "Chapter 2",
+     "examples": [
+      {
+       "title": "2.1 Flask REST API (run on PC)",
+       "file": "BT3/flask_rest_api.py",
+       "name": "flask_rest_api"
+      },
+      {
+       "title": "2.3 Authentication: password hashing",
+       "file": "BT3/authentication.py",
+       "name": "authentication"
+      },
+      {
+       "title": "2.3 Authorization: user roles",
+       "file": "BT3/authorization.py",
+       "name": "authorization"
+      },
+      {
+       "title": "2.4 Deploying with Docker (run on PC)",
+       "file": "BT3/docker_deploy.py",
+       "name": "docker_deploy"
+      }
+     ],
+     "note": "Flask and Docker run on a computer. Authentication and authorization examples run here."
+    },
+    {
+     "title": "Python and AI",
+     "label": "Chapter 3",
+     "examples": [
+      {
+       "title": "3.1 AI libraries (run on PC)",
+       "file": "BT3/sklearn_on_pc.py",
+       "name": "sklearn_on_pc"
+      },
+      {
+       "title": "3.2 Regression: predict a number",
+       "file": "BT3/linear_regression.py",
+       "name": "linear_regression"
+      },
+      {
+       "title": "3.2 Classification: k-nearest neighbors",
+       "file": "BT3/knn_classification.py",
+       "name": "knn_classification"
+      },
+      {
+       "title": "3.2 Clustering: k-means",
+       "file": "BT3/kmeans_clustering.py",
+       "name": "kmeans_clustering"
+      },
+      {
+       "title": "3.3 Natural language processing",
+       "file": "BT3/nlp_basics.py",
+       "name": "nlp_basics"
+      },
+      {
+       "title": "3.4 Computer vision basics",
+       "file": "BT3/image_processing.py",
+       "name": "image_processing"
+      },
+      {
+       "title": "3.5 A tiny neural network",
+       "file": "BT3/perceptron.py",
+       "name": "perceptron"
+      }
+     ],
+     "note": "SciKit-Learn, TensorFlow, PyTorch and OpenCV run on a computer. Here you build the same AI ideas in pure Python."
+    },
+    {
+     "title": "Advanced Python topics",
+     "label": "Chapter 4",
+     "examples": [
+      {
+       "title": "4.1 Asynchronous programming",
+       "file": "BT3/asyncio_basics.py",
+       "name": "asyncio_basics"
+      },
+      {
+       "title": "4.2 Performance and memory",
+       "file": "BT3/performance_memory.py",
+       "name": "performance_memory"
+      },
+      {
+       "title": "4.3 Big Data: map-reduce",
+       "file": "BT3/map_reduce.py",
+       "name": "map_reduce"
+      },
+      {
+       "title": "4.4 Scripting and automation",
+       "file": "BT3/automation.py",
+       "name": "automation"
+      }
+     ],
+     "note": "PySpark and Hadoop run on computer clusters. The Big Data example simulates the same map-reduce idea."
+    },
+    {
+     "title": "Advanced database management",
+     "label": "Chapter 5",
+     "examples": [
+      {
+       "title": "5.1 NoSQL: document database",
+       "file": "BT3/nosql_documents.py",
+       "name": "nosql_documents"
+      },
+      {
+       "title": "5.2 Advanced ORM: a mini ORM",
+       "file": "BT3/mini_orm.py",
+       "name": "mini_orm"
+      }
+     ]
+    },
+    {
+     "title": "Final project",
+     "label": "Chapter 6",
+     "examples": [
+      {
+       "title": "Project: AI prediction API",
+       "file": "BT3/ai_api_project.py",
+       "name": "ai_api_project"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

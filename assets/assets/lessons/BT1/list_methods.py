@@ -1,0 +1,13 @@
+marks = [12, 7, 15, 9, 18]
+marks.append(14)
+marks.insert(0, 10)
+print(marks)
+marks.sort()
+print("Sorted:", marks)
+marks.reverse()
+print("Reversed:", marks)
+print("Index of 15:", marks.index(15))
+last = marks.pop()
+print("Removed:", last, "->", marks)
+marks.clear()
+print("After clear:", marks)

@@ -1,0 +1,9 @@
+a = 17
+b = 5
+print("a + b =", a + b)     # addition
+print("a - b =", a - b)     # subtraction
+print("a * b =", a * b)     # multiplication
+print("a / b =", a / b)     # division (gives a float)
+print("a // b =", a // b)   # whole division
+print("a % b =", a % b)     # remainder (modulo)
+print("a ** 2 =", a ** 2)   # power

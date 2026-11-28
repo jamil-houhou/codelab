@@ -1,0 +1,10 @@
+numbers = [4, -7, 12, 9]
+print("len:", len(numbers))
+print("max:", max(numbers))
+print("min:", min(numbers))
+print("sum:", sum(numbers))
+print("abs(-7):", abs(-7))
+print("round(3.14159, 2):", round(3.14159, 2))
+print("int('42') + 1:", int("42") + 1)
+print("str(10) + '5':", str(10) + "5")
+print("float('2.5'):", float("2.5"))
