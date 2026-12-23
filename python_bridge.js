@@ -60,7 +60,10 @@
             if (m.type === "exit") running = false;
             emit(m);
           };
-          worker.onerror = (e) => resolve(String(e.message || e));
+          worker.onerror = (e) => {
+            e.preventDefault && e.preventDefault();
+            resolve((e && e.message) || "the Python worker could not start (" + (e && e.filename ? e.filename : "unknown file") + ")");
+          };
           worker.postMessage({ type: "init", indexURL: PYODIDE_URL });
         })
     );

@@ -22,17 +22,16 @@ async function cachedFetch(input, init) {
 }
 self.fetch = cachedFetch;
 
-// Scripts loaded with importScripts() come from the saved copy too.
-const scriptBlobs = {};
-const realImportScripts = self.importScripts.bind(self);
-self.importScripts = (...urls) =>
-  realImportScripts(...urls.map((u) => scriptBlobs[new URL(u, self.location).href] || u));
-
-async function preloadScript(url) {
-  const response = await cachedFetch(url);
-  if (!response.ok) throw new Error("Could not load " + url);
-  const code = await response.text();
-  scriptBlobs[url] = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+// Readable text for any error, whatever its kind.
+function errorText(err) {
+  if (!err) return "unknown error";
+  if (typeof err === "string") return err;
+  if (err.message) return err.message;
+  try {
+    return JSON.stringify(err);
+  } catch (e) {
+    return String(err);
+  }
 }
 const HOME = "/home/pyodide";
 const WORKDIR = HOME + "/files";
@@ -67,8 +66,6 @@ function pyFiles() {
 }
 
 async function init(indexURL) {
-  await preloadScript(indexURL + "pyodide.js");
-  await preloadScript(indexURL + "pyodide.asm.js");
   importScripts(indexURL + "pyodide.js");
   pyodide = await loadPyodide({ indexURL: indexURL });
   // Parts of the standard library that Pyodide ships separately.
@@ -123,7 +120,7 @@ self.onmessage = async (event) => {
       await init(msg.indexURL);
       postMessage({ type: "ready" });
     } catch (err) {
-      postMessage({ type: "init_error", text: String(err) });
+      postMessage({ type: "init_error", text: errorText(err) });
     }
   } else if (msg.type === "run") {
     run(msg);
