@@ -3,7 +3,7 @@
 //                                  stdout, stderr, input_request, files, exit
 let pyodide = null;
 let runner = null;
-const CACHE_NAME = "codelab-v2"; // same name as in sw.js
+const CACHE_NAME = "codelab-v3"; // same name as in sw.js
 
 // Offline support that does not depend on the service worker: every file
 // Python needs is read from the saved copy first, and saved after a download.
@@ -12,7 +12,7 @@ async function cachedFetch(input, init) {
   const url = new URL(typeof input === "string" ? input : input.url, self.location).href;
   try {
     const hit = await caches.match(url);
-    if (hit) return hit;
+    if (hit && hit.ok) return hit; // ignore broken or "opaque" copies
   } catch (err) {}
   const response = await realFetch(input, init);
   try {

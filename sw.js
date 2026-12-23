@@ -4,7 +4,7 @@
 //  2) input(): carries what the student types to the Python worker,
 //     which waits for it with a synchronous request to "__codelab_stdin__".
 
-const CACHE = "codelab-v2";
+const CACHE = "codelab-v3";
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
 
 // The app's own files (names that do not exist in a build are skipped).
@@ -171,12 +171,13 @@ self.addEventListener("fetch", (event) => {
     );
   } else {
     // Python engine from the CDN: never changes, so use the saved copy first.
+    // Only complete copies are used or saved (never "opaque" ones).
     event.respondWith(
       caches.match(request).then(
         (cached) =>
-          cached ||
+          (cached && cached.ok ? cached : null) ||
           fetch(request).then((response) => {
-            if (response.ok || response.type === "opaque") {
+            if (response.ok) {
               const copy = response.clone();
               caches.open(CACHE).then((c) => c.put(request, copy));
             }
