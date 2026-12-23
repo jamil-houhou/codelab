@@ -3,6 +3,37 @@
 //                                  stdout, stderr, input_request, files, exit
 let pyodide = null;
 let runner = null;
+const CACHE_NAME = "codelab-v2"; // same name as in sw.js
+
+// Offline support that does not depend on the service worker: every file
+// Python needs is read from the saved copy first, and saved after a download.
+const realFetch = self.fetch.bind(self);
+async function cachedFetch(input, init) {
+  const url = new URL(typeof input === "string" ? input : input.url, self.location).href;
+  try {
+    const hit = await caches.match(url);
+    if (hit) return hit;
+  } catch (err) {}
+  const response = await realFetch(input, init);
+  try {
+    if (response.ok) (await caches.open(CACHE_NAME)).put(url, response.clone());
+  } catch (err) {}
+  return response;
+}
+self.fetch = cachedFetch;
+
+// Scripts loaded with importScripts() come from the saved copy too.
+const scriptBlobs = {};
+const realImportScripts = self.importScripts.bind(self);
+self.importScripts = (...urls) =>
+  realImportScripts(...urls.map((u) => scriptBlobs[new URL(u, self.location).href] || u));
+
+async function preloadScript(url) {
+  const response = await cachedFetch(url);
+  if (!response.ok) throw new Error("Could not load " + url);
+  const code = await response.text();
+  scriptBlobs[url] = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+}
 const HOME = "/home/pyodide";
 const WORKDIR = HOME + "/files";
 
@@ -36,6 +67,8 @@ function pyFiles() {
 }
 
 async function init(indexURL) {
+  await preloadScript(indexURL + "pyodide.js");
+  await preloadScript(indexURL + "pyodide.asm.js");
   importScripts(indexURL + "pyodide.js");
   pyodide = await loadPyodide({ indexURL: indexURL });
   // Parts of the standard library that Pyodide ships separately.

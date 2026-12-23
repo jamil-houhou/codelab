@@ -29,6 +29,21 @@
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch((err) => console.warn("SW:", err));
+    // Tell the student once the app is saved for offline use.
+    navigator.serviceWorker.addEventListener("message", (e) => {
+      if (e.data && e.data.type === "offline_ready") showBanner("Ready to work offline \u2713");
+    });
+  }
+
+  function showBanner(text) {
+    const el = document.createElement("div");
+    el.textContent = text;
+    el.style.cssText =
+      "position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);" +
+      "z-index:9999;background:#12301F;color:#4ADE80;border:1px solid #4ADE80;border-radius:999px;" +
+      "padding:10px 18px;font:600 14px -apple-system,system-ui,sans-serif;pointer-events:none";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
   }
 
   // ---- Python worker ----------------------------------------------------
