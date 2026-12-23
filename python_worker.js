@@ -8,8 +8,12 @@ const CACHE_NAME = "codelab-v3"; // same name as in sw.js
 // Offline support that does not depend on the service worker: every file
 // Python needs is read from the saved copy first, and saved after a download.
 const realFetch = self.fetch.bind(self);
+let useSavedCopies = true; // turned off for a clean retry after a failed start
 async function cachedFetch(input, init) {
-  const url = new URL(typeof input === "string" ? input : input.url, self.location).href;
+  const isGet = !(init && init.method && init.method.toUpperCase() !== "GET");
+  if (!useSavedCopies || !isGet) return realFetch(input, init);
+  const raw = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  const url = new URL(raw, self.location).href;
   try {
     const hit = await caches.match(url);
     if (hit && hit.ok) return hit; // ignore broken or "opaque" copies
@@ -65,9 +69,32 @@ function pyFiles() {
   return out;
 }
 
-async function init(indexURL) {
+// Messages Python prints while it starts, shown if the start fails.
+const startLog = [];
+
+async function forgetSavedEngine(indexURL) {
+  try {
+    for (const name of await caches.keys()) {
+      const cache = await caches.open(name);
+      for (const req of await cache.keys()) {
+        if (req.url.startsWith(indexURL)) await cache.delete(req);
+      }
+    }
+  } catch (err) {}
+}
+
+async function init(indexURL, clean) {
+  if (clean) {
+    useSavedCopies = false;
+    await forgetSavedEngine(indexURL);
+  }
   importScripts(indexURL + "pyodide.js");
-  pyodide = await loadPyodide({ indexURL: indexURL });
+  pyodide = await loadPyodide({
+    indexURL: indexURL,
+    stdout: (t) => startLog.push(t),
+    stderr: (t) => startLog.push(t),
+  });
+  useSavedCopies = true;
   // Parts of the standard library that Pyodide ships separately.
   for (const pkg of ["sqlite3", "hashlib"]) {
     try {
@@ -117,10 +144,11 @@ self.onmessage = async (event) => {
   const msg = event.data || {};
   if (msg.type === "init") {
     try {
-      await init(msg.indexURL);
+      await init(msg.indexURL, !!msg.clean);
       postMessage({ type: "ready" });
     } catch (err) {
-      postMessage({ type: "init_error", text: errorText(err) });
+      const details = startLog.slice(-6).join("\n");
+      postMessage({ type: "init_error", text: errorText(err) + (details ? "\n" + details : "") });
     }
   } else if (msg.type === "run") {
     run(msg);

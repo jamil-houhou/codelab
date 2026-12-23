@@ -47,7 +47,7 @@
   }
 
   // ---- Python worker ----------------------------------------------------
-  function startWorker() {
+  function startWorker(clean) {
     ready = serviceWorkerReady().then(
       () =>
         new Promise((resolve) => {
@@ -55,7 +55,14 @@
           worker.onmessage = (e) => {
             const m = e.data || {};
             if (m.type === "ready") return resolve(null);
-            if (m.type === "init_error") return resolve(m.text || "Python could not start");
+            if (m.type === "init_error") {
+              // First failure: forget the saved engine and try once more from the internet.
+              if (!clean) {
+                worker.terminate();
+                return resolve(startWorker(true));
+              }
+              return resolve(m.text || "Python could not start");
+            }
             if (m.type === "input_request") pendingInputId = m.id;
             if (m.type === "exit") running = false;
             emit(m);
@@ -64,7 +71,7 @@
             e.preventDefault && e.preventDefault();
             resolve((e && e.message) || "the Python worker could not start (" + (e && e.filename ? e.filename : "unknown file") + ")");
           };
-          worker.postMessage({ type: "init", indexURL: PYODIDE_URL });
+          worker.postMessage({ type: "init", indexURL: PYODIDE_URL, clean: !!clean });
         })
     );
     return ready;
